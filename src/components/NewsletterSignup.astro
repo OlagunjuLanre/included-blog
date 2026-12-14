@@ -47,29 +47,45 @@ const action = site.newsletterAction;
     input.addEventListener('input', () => {
       if (!err.hidden && looksLikeEmail(input.value.trim())) { err.hidden = true; input.removeAttribute('aria-invalid'); }
     });
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    // Buttondown asks for a normal form post, not fetch(). With JavaScript, the post goes into a
+    // hidden frame so the reader stays on the article; without it, the browser goes to Buttondown's page.
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const frame = document.createElement('iframe');
+    frame.name = `${input.id}-frame`;
+    frame.title = 'Newsletter sign-up';
+    frame.hidden = true;
+    frame.tabIndex = -1;
+    form.after(frame);
+    let waiting = false;
+    let timer = 0;
+    frame.addEventListener('load', () => {
+      if (!waiting) return;
+      waiting = false;
+      clearTimeout(timer);
+      fields.hidden = true;
+      success.hidden = false;
+      success.setAttribute('tabindex', '-1');
+      success.focus();
+    });
+    form.addEventListener('submit', (e) => {
       const value = input.value.trim();
-      if (!value) return showError('Type your email address to subscribe.');
-      if (!value.includes('@')) return showError('Check your email address: it needs an @ sign.');
-      if (!looksLikeEmail(value)) return showError('Check your email address: it needs a full ending, like .com');
-      if (form.dataset.connected !== 'true') {
-        return showError("Sign-up isn't switched on yet. Please try again soon.");
-      }
-      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const stop = (msg: string) => { e.preventDefault(); showError(msg); };
+      if (!value) return stop('Type your email address to subscribe.');
+      if (!value.includes('@')) return stop('Check your email address: it needs an @ sign.');
+      if (!looksLikeEmail(value)) return stop('Check your email address: it needs a full ending, like .com');
+      if (form.dataset.connected !== 'true') return stop("Sign-up isn't switched on yet. Please try again soon.");
+      input.value = value;
+      form.target = frame.name;
+      waiting = true;
       btn.disabled = true;
       btn.textContent = 'Sending';
-      try {
-        await fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' });
-        fields.hidden = true;
-        success.hidden = false;
-        success.setAttribute('tabindex', '-1');
-        success.focus();
-      } catch {
+      timer = window.setTimeout(() => {
+        if (!waiting) return;
+        waiting = false;
         btn.disabled = false;
         btn.textContent = 'Subscribe';
         showError("That didn't go through. Check your connection and try again.");
-      }
+      }, 20000);
     });
   });
 </script>
