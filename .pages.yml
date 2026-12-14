@@ -17,7 +17,7 @@ media:
 
 content:
   - name: articles
-    label: Articles
+    label: Articles (guides with sources)
     type: collection
     path: src/content/articles
     filename: '{primary}.md'
@@ -179,11 +179,273 @@ content:
         description: Already on for Spotting the signs and Assessment. Switch on for any other article that talks about signs.
 
       - name: helpPanel
-        label: Add "Where to get help" at the end
+        label: Add "Who can help?" at the end
         type: boolean
         default: false
         description: Already on for Assessment articles.
 
+      - name: draft
+        label: Hide from the site (draft)
+        type: boolean
+        default: false
+        description: Switch on to save without publishing. Switch off when it's ready.
+
+  # Stories: personal and reflective writing. Fields match `stories` in src/content.config.ts.
+  - name: stories
+    label: Stories
+    type: collection
+    path: src/content/stories
+    filename: '{primary}.md'
+    create:
+      label: New story
+    view:
+      primary: title
+      fields: [title, publishDate, draft]
+      sort: [publishDate, title]
+      search: [title, summary, tags]
+      default:
+        sort: publishDate
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        options:
+          maxlength: 120
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+        description: One sentence. It shows when the link is shared on WhatsApp.
+        options:
+          maxlength: 200
+      - name: opening
+        label: Opening paragraph
+        type: text
+        required: true
+        description: The first one or two sentences, shown in larger text.
+        options:
+          maxlength: 400
+      - name: body
+        label: Story
+        type: rich-text
+        required: true
+        description: Change names and details so no child can be recognised.
+      - name: pullQuote
+        label: Pull quote (optional)
+        type: string
+        description: One line from the story. It shows on the story's card and in large text after the second paragraph.
+        options:
+          maxlength: 160
+      - name: takeaway
+        label: What I took from this (optional)
+        type: text
+        description: One or two sentences on what you learned.
+        options:
+          maxlength: 300
+      - name: takeawayLink
+        label: Link under "What I took from this" (optional)
+        type: object
+        fields:
+          - name: label
+            label: Link words
+            type: string
+            description: For example, Read the guide on early reading signs
+          - name: url
+            label: Link
+            type: string
+            description: A page on this site, like /articles/early-signs-reading-difficulty-5-to-7/, or a full https:// link.
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: publishDate
+        label: Publish date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: draft
+        label: Hide from the site (draft)
+        type: boolean
+        default: false
+        description: Switch on to save without publishing. Switch off when it's ready.
+
+  # School life: MSc notes. Fields match `schoolLife` in src/content.config.ts.
+  - name: school-life
+    label: School life
+    type: collection
+    path: src/content/school-life
+    filename: '{primary}.md'
+    create:
+      label: New school note
+    view:
+      primary: title
+      fields: [title, week, publishDate, draft]
+      sort: [publishDate, title]
+      search: [title, summary, tags]
+      default:
+        sort: publishDate
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: For example, What I learned this week, working memory
+        options:
+          maxlength: 120
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+        description: One sentence. It shows when the link is shared.
+        options:
+          maxlength: 200
+      - name: term
+        label: Term (optional)
+        type: string
+        description: For example, Term 1
+      - name: week
+        label: Week number (optional)
+        type: number
+        description: Shows as "Week 11" on the card. The link to last week uses it too.
+      - name: inShort
+        label: In short
+        type: string
+        list: true
+        description: Two to four short lines, like the module and who it's useful for.
+      - name: learned
+        label: Things I learned
+        type: string
+        list: true
+        description: Three is best. The first three also show on the card.
+      - name: tryInClass
+        label: Try it in class (optional)
+        type: text
+        description: One practical thing a teacher or parent can try.
+      - name: body
+        label: More notes (optional)
+        type: rich-text
+        description: Anything else. Leave empty if the boxes above say it all.
+      - name: reading
+        label: What I'm reading (optional)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: title
+            label: Paper or book title
+            type: string
+            required: true
+          - name: detail
+            label: Author, year and why it's useful
+            type: string
+            description: For example, Author (2024) · one line on why it helps
+          - name: url
+            label: Link (optional)
+            type: string
+            pattern:
+              regex: '^(https?://\S+)?$'
+              message: Start the link with https://
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: publishDate
+        label: Publish date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: draft
+        label: Hide from the site (draft)
+        type: boolean
+        default: false
+        description: Switch on to save without publishing. Switch off when it's ready.
+
+  # Fitness: workouts and routines. Fields match `fitness` in src/content.config.ts.
+  - name: fitness
+    label: Fitness
+    type: collection
+    path: src/content/fitness
+    filename: '{primary}.md'
+    create:
+      label: New fitness post
+    view:
+      primary: title
+      fields: [title, publishDate, draft]
+      sort: [publishDate, title]
+      search: [title, summary, tags]
+      default:
+        sort: publishDate
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        options:
+          maxlength: 120
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+        description: One sentence. It shows on the card and when the link is shared.
+        options:
+          maxlength: 200
+      - name: intro
+        label: Opening paragraph
+        type: text
+        required: true
+        options:
+          maxlength: 400
+      - name: plan
+        label: This week's plan
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{day}: {activity}'
+        description: One row a day. The "not medical advice" note is added by itself.
+        fields:
+          - name: day
+            label: Day
+            type: string
+            required: true
+            description: Short, like Mon
+          - name: activity
+            label: What you did
+            type: string
+            required: true
+            description: For example, 30-minute walk after class
+          - name: short
+            label: One word for the card
+            type: string
+            description: For example, Walk
+      - name: body
+        label: How it felt
+        type: rich-text
+        description: A few sentences in your own words.
+      - name: pullQuote
+        label: Pull quote (optional)
+        type: string
+        description: One line, shown large after "How it felt".
+        options:
+          maxlength: 160
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: publishDate
+        label: Publish date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
       - name: draft
         label: Hide from the site (draft)
         type: boolean

@@ -1,10 +1,12 @@
 ---
 import '@fontsource/atkinson-hyperlegible-next/400.css';
 import '@fontsource/atkinson-hyperlegible-next/700.css';
+import '@fontsource/literata/400.css';
 import '@fontsource/literata/600.css';
 import '../styles/tokens.css';
 import '../styles/components.css';
 import '../styles/site.css';
+import '../styles/kinds.css';
 import { site } from '../lib/site';
 
 interface Props {
@@ -16,7 +18,7 @@ interface Props {
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
 }
-const { title, description = site.description, image = '/og-default.png', imageAlt = 'includEd', type = 'website', jsonLd, noindex = false } = Astro.props;
+const { title, description = site.description, image = '/og-default.png', imageAlt = 'Olivia Eze', type = 'website', jsonLd, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
 const fullTitle = title === site.name ? `${site.name}: ${site.tagline}` : `${title} | ${site.name}`;
@@ -32,7 +34,7 @@ const fullTitle = title === site.name ? `${site.name}: ${site.tagline}` : `${tit
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" type="application/rss+xml" title={`${site.name} articles`} href="/rss.xml" />
+<link rel="alternate" type="application/rss+xml" title={`${site.name}: new posts`} href="/rss.xml" />
 
 <meta property="og:site_name" content={site.name} />
 <meta property="og:type" content={type} />

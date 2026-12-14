@@ -2,8 +2,14 @@
 // PRD F3. Sends to Buttondown, which emails a confirmation link first (double opt-in).
 // Set PUBLIC_BUTTONDOWN_USERNAME to switch it on.
 import { site } from '../lib/site';
-interface Props { id: string; variant?: 'card' | 'band'; title?: string; headingLevel?: 'h2' | 'p' }
-const { id, variant = 'card', title = 'Get the next article', headingLevel = 'p' } = Astro.props;
+interface Props { id: string; variant?: 'card' | 'band'; title?: string; lede?: string; headingLevel?: 'h2' | 'p' }
+const {
+  id,
+  variant = 'card',
+  title = 'Get the next post',
+  lede = 'One calm email a fortnight. New guides and stories, nothing else.',
+  headingLevel = 'p',
+} = Astro.props;
 const H = headingLevel;
 const action = site.newsletterAction;
 ---
@@ -17,7 +23,7 @@ const action = site.newsletterAction;
   aria-labelledby={`${id}-title`}
 >
   <H class="ob-signup__title" id={`${id}-title`}>{title}</H>
-  <p class="ob-signup__lede">One clear, practical guide every two weeks. For parents and teachers.</p>
+  <p class="ob-signup__lede">{lede}</p>
   <input type="hidden" name="embed" value="1" />
   <div data-fields>
     <label class="ob-label" for={`${id}-email`}>Email address</label>

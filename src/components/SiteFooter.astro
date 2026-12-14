@@ -3,18 +3,17 @@ import { site } from '../lib/site';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
-  <div class="wrap site-footer__band">
-    <p>Plain guides on learning differences, every two weeks.</p>
-    <a class="ob-btn" href="/subscribe/">Subscribe</a>
-  </div>
-  <div class="wrap site-footer__links">
+  <div class="wrap site-footer__inner">
+    <p>includEd shares general information, not diagnosis or treatment.</p>
     <nav aria-label="Footer">
       <ul>
-        <li><a href="/where-to-get-help/">Where to get help</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
         <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/where-to-get-help/">Where to get help</a></li>
         <li><a href="/rss.xml">RSS feed</a></li>
       </ul>
     </nav>
-    <p>© {year} {site.author.name}. General information, not a diagnosis.</p>
+    <p class="site-footer__copy">© {year} {site.author.name}</p>
   </div>
 </footer>

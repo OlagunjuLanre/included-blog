@@ -4,7 +4,7 @@ import ContactNotice from '../components/ContactNotice.astro';
 import { site } from '../lib/site';
 const action = site.contactAction;
 ---
-<Base title="Contact" description="Speaking, partnership and media enquiries for Olivia at includEd.">
+<Base title="Contact" description="Speaking, partnership and media enquiries, or a story to share with Olivia.">
   <div class="measure section flow">
     <h1 class="page-title">Contact</h1>
     <ContactNotice />
@@ -25,6 +25,7 @@ const action = site.contactAction;
           <option>Speaking or a workshop</option>
           <option>Partnership</option>
           <option>Media or a podcast</option>
+          <option value="A story to share">A story to share</option>
           <option>Something else</option>
         </select>
       </div>
@@ -51,6 +52,10 @@ const action = site.contactAction;
       ['c-email', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)],
       ['c-message', (v) => v.length > 0],
     ];
+    // "Share your story" on a story page links here with ?topic=story.
+    if (new URLSearchParams(location.search).get('topic') === 'story') {
+      (document.getElementById('c-topic') as HTMLSelectElement).value = 'A story to share';
+    }
     const fail = form.querySelector<HTMLElement>('[data-fail]')!;
     const failText = form.querySelector<HTMLElement>('[data-fail-text]')!;
     form.addEventListener('submit', async (e) => {

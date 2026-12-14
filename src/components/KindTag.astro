@@ -1,0 +1,10 @@
+---
+// The kind-of-post tag (HANDOFF section 3): a filled pill in the kind's colours. `onTint` puts it on a
+// white pill, for the Stories and Fitness page headers.
+import { getKind, type KindSlug } from '../lib/kinds';
+interface Props { kind: KindSlug; link?: boolean; onTint?: boolean }
+const { kind, link = false, onTint = false } = Astro.props;
+const k = getKind(kind);
+const cls = `kind-tag kind-tag--${k.slug}${onTint ? ' kind-tag--on-tint' : ''}`;
+---
+{link ? <a class={cls} href={`/${k.slug}/`}>{k.name}</a> : <span class={cls}>{k.name}</span>}

@@ -1,0 +1,38 @@
+---
+// Shared frame for Stories, School life and Fitness pages: head tags, structured data, and what
+// follows every post (author box, share links, sign-up).
+import Base from './Base.astro';
+import AuthorBox from '../components/AuthorBox.astro';
+import ShareLinks from '../components/ShareLinks.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import { kindOfCollection } from '../lib/kinds';
+import { site } from '../lib/site';
+import { isoDate } from '../lib/format';
+import type { Post } from '../lib/posts';
+interface Props { post: Post; authorLine?: string }
+const { post, authorLine } = Astro.props;
+const { data } = post;
+const kind = kindOfCollection(post.collection);
+const url = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: data.title,
+  description: data.summary,
+  datePublished: isoDate(data.publishDate),
+  author: { '@type': 'Person', name: site.author.name, jobTitle: site.author.role },
+  articleSection: kind.name,
+  keywords: data.tags.join(', '),
+  mainEntityOfPage: url.toString(),
+  image: new URL('/og-default.png', Astro.site).toString(),
+};
+---
+<Base title={data.title} description={data.summary} type="article" jsonLd={jsonLd} noindex={data.placeholder}>
+  <slot name="band" />
+  <article class={`measure post post--${kind.slug}`} data-pagefind-body>
+    <slot />
+    <AuthorBox line={authorLine} />
+    <ShareLinks title={data.title} url={url} />
+    <NewsletterSignup id={`signup-${kind.slug}`} />
+  </article>
+</Base>

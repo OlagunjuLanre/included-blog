@@ -12,6 +12,11 @@
   --accent-tint: #fcedd2;
   --sun: #e8a93a;
   --danger: #a12c2c;
+  /* Added in the Olivia Eze handoff (design/olivia-eze/HANDOFF.md). Kinds of post: tag tints and text. */
+  --stories-text: #7a3e00; /* Stories tag text on --accent-tint (7.2:1) */
+  --sun-tint: #f6e2b6;     /* School life tag and "In short" box; text on it is --ink */
+  --clay-tint: #f6ddd3;    /* Fitness tag and Fitness page header */
+  --clay: #8a3517;         /* Fitness tag text, day labels, pull-quote rule */
   --space-2: 8px;
   --space-4: 16px;
   --space-6: 24px;

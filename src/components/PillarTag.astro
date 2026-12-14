@@ -1,7 +1,8 @@
 ---
+// An article's topic, shown as an outlined pill next to the Articles tag (HANDOFF section 3).
 import { getPillar, type PillarSlug } from '../lib/pillars';
 interface Props { pillar: PillarSlug; link?: boolean }
 const { pillar, link = true } = Astro.props;
 const p = getPillar(pillar);
 ---
-{link ? <a class="ob-tag" href={`/topics/${p.slug}/`}>{p.name}</a> : <span class="ob-tag">{p.name}</span>}
+{link ? <a class="topic-pill" href={`/topics/${p.slug}/`}>{p.name}</a> : <span class="topic-pill">{p.name}</span>}

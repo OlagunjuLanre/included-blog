@@ -7,13 +7,13 @@ import { site } from '../lib/site';
 // TODO before launch: Olivia's own story, in her words (PRD F7). Then set aboutIsPlaceholder to false.
 const aboutIsPlaceholder = true;
 ---
-<Base title="About Olivia" description={`${site.author.name}, ${site.author.role}. Why includEd exists and what it covers.`}>
+<Base title="About Olivia" description={`${site.author.name}, ${site.author.role}. What I write about, and why.`}>
   <div class="measure section flow">
     {aboutIsPlaceholder && <PlaceholderStrip what="The story on this page is a draft outline. Olivia writes the real one." />}
     <h1 class="page-title">About me</h1>
-    <AuthorBox showBio={false} />
+    <AuthorBox />
     <div class="ob-prose" data-placeholder={aboutIsPlaceholder ? 'about' : undefined}>
-      <p class="ob-lede">I'm {site.author.name}. I write plain guides on learning differences for parents and teachers, in Nigeria first and the UK second.</p>
+      <p class="ob-lede">I'm {site.author.name}. I write plain guides on how children learn for parents and teachers, in Nigeria first and the UK second. I also share stories from the classroom, notes from my MSc, and how I stay active.</p>
       <h2>Why this work matters to me</h2>
       <p>Draft: a few short paragraphs, in Olivia's own words, on why she started this work.</p>
       <h2>What I'm studying</h2>

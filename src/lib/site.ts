@@ -1,16 +1,15 @@
 export const site = {
-  name: 'includEd',
-  tagline: 'Plain guides on learning differences, for parents and teachers.',
+  name: 'Olivia Eze',
+  tagline: 'Educational psychology, in plain words',
   description:
-    'Clear, evidence-based guides on dyslexia, ADHD, dyscalculia and other learning differences, for parents and teachers in Nigeria and the UK.',
+    'Plain guides on how children learn, stories from the classroom, MSc notes and staying active. For parents and teachers in Nigeria and the UK.',
   locale: 'en-GB',
   author: {
-    name: 'Olivia',
-    initial: 'O',
-    // Fixed wording (design-system/components/AuthorBox). The protected UK title (see the kit brief) is a
+    name: 'Olivia Eze',
+    // Fixed wording (design/olivia-eze/HANDOFF.md, section 8). The protected UK title (see the kit brief) is a
     // protected title in the UK and "psychologist" alone misleads. Change only when her status does.
-    role: 'MSc Psychology of Education student · Founder of includEd',
-    shortBio: 'I write plain guides on learning differences for parents and teachers.',
+    role: 'MSc Psychology of Education student and founder of includEd',
+    photo: { small: '/images/olivia-eze-144.webp', large: '/images/olivia-eze-280.webp' },
     // TODO: real links before launch.
     linkedin: '',
     includedUrl: '',
@@ -22,8 +21,9 @@ export const site = {
   contactAction: import.meta.env.PUBLIC_CONTACT_ACTION || '',
   nav: [
     { href: '/articles/', label: 'Articles' },
-    { href: '/about/', label: 'About' },
-    { href: '/contact/', label: 'Contact' },
-    { href: '/search/', label: 'Search' },
+    { href: '/stories/', label: 'Stories' },
+    { href: '/school-life/', label: 'School life' },
+    { href: '/fitness/', label: 'Fitness' },
+    { href: '/about/', label: 'About Olivia' },
   ],
 } as const;

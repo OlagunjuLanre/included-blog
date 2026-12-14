@@ -1,0 +1,27 @@
+:root {
+  --paper: #FBF8EF;
+  --surface: #FFFFFF;
+  --ink: #1F2A22;
+  --ink-muted: #505C53;
+  --line: #E2DCCB;
+  --field: #7A857C;
+  --brand: #2D5A3D;
+  --brand-tint: #E5EFE6;
+  --accent: #9A4F00;
+  --accent-tint: #FCEDD2;
+  --stories-text: #7A3E00;
+  --sun: #E8A93A;
+  --sun-tint: #F6E2B6;
+  --clay-tint: #F6DDD3;
+  --clay: #8A3517;
+  --danger: #A12C2C;
+  --font-display: Literata, Georgia, "Times New Roman", serif;
+  --font-body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-10: 40px;
+}

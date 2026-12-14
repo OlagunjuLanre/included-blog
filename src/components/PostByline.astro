@@ -1,0 +1,16 @@
+---
+// "By Olivia Eze · 5 min read · 28 Nov 2026". Articles show "Last reviewed" instead of the date
+// (HANDOFF section 3, post meta), on a line of its own under the name.
+import { site } from '../lib/site';
+import { formatShort, isoDate } from '../lib/format';
+interface Props { minutes: number; date: Date; reviewed?: boolean; class?: string }
+const { minutes, date, reviewed = false, class: cls = '' } = Astro.props;
+---
+{reviewed ? (
+  <div class={`byline ${cls}`}>
+    <p class="byline__name">By {site.author.name}</p>
+    <p class="ob-meta">{minutes} min read · Last reviewed <time datetime={isoDate(date)}>{formatShort(date)}</time></p>
+  </div>
+) : (
+  <p class={`byline ob-meta ${cls}`}>By {site.author.name} · {minutes} min read · <time datetime={isoDate(date)}>{formatShort(date)}</time></p>
+)}

@@ -1,0 +1,51 @@
+---
+// One card per kind of post (HANDOFF section 6). The title link stretches over the whole card.
+import Cover from './Cover.astro';
+import KindTag from './KindTag.astro';
+import { kindOfCollection } from '../lib/kinds';
+import { getPillar } from '../lib/pillars';
+import { postMinutes, postUrl, type Post } from '../lib/posts';
+import { formatShort, formatShortMonth, isoDate } from '../lib/format';
+interface Props { post: Post; headingLevel?: 'h2' | 'h3' }
+const { post, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const kind = kindOfCollection(post.collection);
+const minutes = postMinutes(post);
+const url = postUrl(post);
+const date = post.data.publishDate;
+---
+<article class={`post-card post-card--${kind.slug}`}>
+  {post.collection === 'articles' && (
+    <div class="post-card__cover"><Cover src={post.data.cover} alt="" tone={getPillar(post.data.pillar).cover} /></div>
+  )}
+  <div class="post-card__body">
+    {post.collection === 'schoolLife' ? (
+      <div class="post-card__top">
+        <KindTag kind={kind.slug} />
+        {post.data.week && <span class="ob-meta">Week {post.data.week}</span>}
+      </div>
+    ) : (
+      <KindTag kind={kind.slug} />
+    )}
+    <H class="post-card__title"><a href={url}>{post.data.title}</a></H>
+
+    {post.collection === 'stories' && (
+      post.data.pullQuote ? <p class="post-card__quote">"{post.data.pullQuote}"</p> : <p>{post.data.summary}</p>
+    )}
+    {post.collection === 'schoolLife' && (
+      post.data.learned.length > 0 ? <ul class="post-card__list">{post.data.learned.slice(0, 3).map((l) => <li>{l}</li>)}</ul> : <p>{post.data.summary}</p>
+    )}
+    {post.collection === 'fitness' && post.data.plan.length > 0 && (
+      <ul class="post-card__days" aria-label="This week">
+        {post.data.plan.slice(0, 4).map((d) => <li>{d.day} · {d.short ?? d.activity}</li>)}
+      </ul>
+    )}
+    {(post.collection === 'articles' || post.collection === 'fitness') && <p>{post.data.summary}</p>}
+
+    <p class="ob-meta post-card__meta">
+      {minutes} min read · {post.collection === 'articles'
+        ? <>Reviewed <time datetime={isoDate(post.data.lastReviewed)}>{formatShortMonth(post.data.lastReviewed)}</time></>
+        : <time datetime={isoDate(date)}>{formatShort(date)}</time>}
+    </p>
+  </div>
+</article>
