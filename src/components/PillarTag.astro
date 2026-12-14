@@ -1,0 +1,7 @@
+---
+import { getPillar, type PillarSlug } from '../lib/pillars';
+interface Props { pillar: PillarSlug; link?: boolean }
+const { pillar, link = true } = Astro.props;
+const p = getPillar(pillar);
+---
+{link ? <a class="ob-tag" href={`/topics/${p.slug}/`}>{p.name}</a> : <span class="ob-tag">{p.name}</span>}

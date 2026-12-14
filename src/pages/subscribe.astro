@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+---
+<Base title="Subscribe" description="One clear, practical guide on learning differences every two weeks. Free, for parents and teachers.">
+  <div class="measure section flow">
+    <h1 class="page-title">Get the newsletter</h1>
+    <p class="lede">Every two weeks: the new article, one practical tip and one useful link. Written for parents and teachers.</p>
+    <ul>
+      <li>Free, and short enough to read on your phone.</li>
+      <li>You confirm by email first, so nobody can sign you up by mistake.</li>
+      <li>Unsubscribe in one click from any email.</li>
+    </ul>
+    <NewsletterSignup id="signup-page" title="Sign up" headingLevel="h2" />
+  </div>
+</Base>

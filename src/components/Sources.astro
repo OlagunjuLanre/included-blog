@@ -1,0 +1,23 @@
+---
+import { formatDate, formatMonth, isoDate } from '../lib/format';
+interface Props {
+  sources: { citation: string; title: string; url?: string }[];
+  lastReviewed: Date;
+  nextReview: Date;
+  reviewedBy?: string;
+}
+const { sources, lastReviewed, nextReview, reviewedBy } = Astro.props;
+---
+<section class="ob-sources" aria-labelledby="sources-title">
+  <h2 class="ob-sources__title" id="sources-title">Sources</h2>
+  <ol>
+    {sources.map((s) => (
+      <li>{s.citation} {s.url ? <a href={s.url} rel="noopener">{s.title}</a> : <span>{s.title}</span>}.</li>
+    ))}
+  </ol>
+  <p class="ob-review">
+    Last reviewed: <time datetime={isoDate(lastReviewed)}>{formatDate(lastReviewed)}</time><br />
+    Next review due: <time datetime={isoDate(nextReview)}>{formatMonth(nextReview)}</time>
+    {reviewedBy && <><br />Reviewed by {reviewedBy}</>}
+  </p>
+</section>

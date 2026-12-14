@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PlaceholderStrip from '../components/PlaceholderStrip.astro';
+import { help, helpIsPlaceholder } from '../lib/help';
+---
+<Base title="Where to get help" description="How to get a learning assessment for a child in Nigeria and the UK, and who can do one." noindex={helpIsPlaceholder}>
+  <div class="measure section flow">
+    {helpIsPlaceholder && <PlaceholderStrip what="The routes on this page still need researching and checking (PRD F13)." />}
+    <h1 class="page-title">Where to get help</h1>
+    <p class="lede">If you're worried about a child, a qualified professional can assess them. Here is how to find one, in Nigeria first and then the UK.</p>
+    {help.map((place) => (
+      <section class="ob-help" id={place.id} aria-labelledby={`${place.id}-title`}>
+        <h2 class="ob-help__title" id={`${place.id}-title`}>{place.name}</h2>
+        <p>{place.summary}</p>
+        {place.places.length > 0 && (
+          <ul>{place.places.map((x) => <li><strong>{x.url ? <a href={x.url} rel="noopener">{x.name}</a> : x.name}</strong>: {x.what}</li>)}</ul>
+        )}
+      </section>
+    ))}
+    <p>I can't advise on individual children, but these services can.</p>
+  </div>
+</Base>

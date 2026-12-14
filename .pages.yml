@@ -1,0 +1,191 @@
+# Pages CMS: the editor Olivia uses to post (https://pagescms.org/docs/configuration/).
+# Every field here must match src/content.config.ts. A required field there is required here,
+# so a save from the editor can never break the site build.
+
+settings:
+  content:
+    # Keep front matter keys this form doesn't show (for example `placeholder`). Without this,
+    # Pages CMS deletes them on save.
+    merge: true
+
+media:
+  input: public/uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+  maxsize: 15MB
+
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: src/content/articles
+    filename: '{primary}.md'
+    create:
+      label: New article
+    view:
+      primary: title
+      fields: [title, pillar, publishDate, draft]
+      sort: [publishDate, title]
+      search: [title, summary, tags]
+      default:
+        sort: publishDate
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: The question a parent would search for. For example, Is my child dyslexic or just slow to read?
+        options:
+          maxlength: 120
+
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+        description: One sentence. It shows on article cards and when the link is shared on WhatsApp.
+        options:
+          maxlength: 200
+
+      - name: lede
+        label: Opening paragraph
+        type: text
+        required: true
+        description: Two or three sentences, shown in larger text at the top of the article.
+        options:
+          maxlength: 400
+
+      - name: pillar
+        label: Topic
+        type: select
+        required: true
+        description: Spotting the signs and Assessment articles get the "not a diagnosis" note by themselves.
+        options:
+          values:
+            - { value: understanding-learning-differences, label: Understanding learning differences }
+            - { value: spotting-the-signs, label: Spotting the signs }
+            - { value: assessment-and-diagnosis, label: Assessment and diagnosis explained }
+            - { value: support-at-home-and-school, label: Support at home and school }
+            - { value: field-notes-and-research, label: Field notes and research }
+
+      - name: format
+        label: Kind of article
+        type: select
+        required: true
+        default: explainer
+        options:
+          values:
+            - { value: pillar-guide, label: Pillar guide (long) }
+            - { value: explainer, label: Explainer (one question) }
+            - { value: research-brief, label: Research brief (one study) }
+
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        description: A few words people might search for, like dyslexia or reading.
+
+      - name: publishDate
+        label: Publish date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+
+      - name: lastReviewed
+        label: Last reviewed
+        type: date
+        required: true
+        description: The day you last checked the facts. Change it each time you review the article.
+        options:
+          format: yyyy-MM-dd
+
+      - name: nextReview
+        label: Next review due
+        type: date
+        default: ""
+        description: Leave empty for one year after Last reviewed.
+        options:
+          format: yyyy-MM-dd
+
+      - name: body
+        label: Article
+        type: rich-text
+        required: true
+        description: Use Heading 2 for each section. Bold for emphasis. Every picture needs a short description.
+
+      - name: checklist
+        label: Signs checklist (optional)
+        type: object
+        description: A boxed list of signs, shown after the first section. Four to eight short lines.
+        fields:
+          - name: title
+            label: Checklist title
+            type: string
+            description: For example, Signs to note, ages 5 to 7
+          - name: items
+            label: Signs
+            type: string
+            list: true
+
+      - name: cover
+        label: Cover picture (optional)
+        type: image
+        description: Wide picture made in Canva. No photos of children. Leave empty for the standard drawing.
+
+      - name: coverAlt
+        label: Cover picture description
+        type: string
+        description: One short sentence saying what the picture shows. Needed if you add a cover picture.
+
+      - name: sources
+        label: Sources
+        type: object
+        required: true
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        description: Peer-reviewed research or recognised bodies. At least one.
+        fields:
+          - name: citation
+            label: Authors and year
+            type: string
+            required: true
+            description: For example, Author, A. (2024).
+          - name: title
+            label: Title and journal
+            type: string
+            required: true
+          - name: url
+            label: Link (optional)
+            type: string
+            description: Starts with https://
+            pattern:
+              regex: '^(https?://\S+)?$'
+              message: Start the link with https://
+
+      - name: reviewedBy
+        label: Reviewed by (optional)
+        type: string
+        description: Name and qualification of the practitioner who checked it. Ask for this on assessment articles.
+
+      - name: diagnosisNote
+        label: Add the "not a diagnosis" note
+        type: boolean
+        default: false
+        description: Already on for Spotting the signs and Assessment. Switch on for any other article that talks about signs.
+
+      - name: helpPanel
+        label: Add "Where to get help" at the end
+        type: boolean
+        default: false
+        description: Already on for Assessment articles.
+
+      - name: draft
+        label: Hide from the site (draft)
+        type: boolean
+        default: false
+        description: Switch on to save without publishing. Switch off when it's ready.

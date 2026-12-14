@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" description="Search every includEd article.">
+  <div class="measure section">
+    <h1 class="page-title">Search</h1>
+    <form role="search" class="flow" style="margin-top: 24px" action="/search/" method="get" data-search>
+      <div>
+        <label class="ob-label" for="q">Search the articles</label>
+        <div class="ob-signup__row">
+          <input class="ob-input" id="q" name="q" type="search" autocomplete="off" placeholder="For example: dyslexia signs" />
+          <button class="ob-btn ob-btn--primary" type="submit">Search</button>
+        </div>
+      </div>
+    </form>
+    <p role="status" class="muted" style="margin-top: 24px" data-search-status></p>
+    <ul class="search-results" data-search-results></ul>
+    <noscript><p>Search needs JavaScript. You can also browse <a href="/articles/">all articles</a>.</p></noscript>
+  </div>
+</Base>
+<script>
+  type PagefindResult = { data: () => Promise<{ url: string; excerpt: string; meta: { title: string } }> };
+  type Pagefind = { search: (q: string) => Promise<{ results: PagefindResult[] }> };
+  const form = document.querySelector<HTMLFormElement>('[data-search]')!;
+  const input = document.getElementById('q') as HTMLInputElement;
+  const status = document.querySelector<HTMLElement>('[data-search-status]')!;
+  const list = document.querySelector<HTMLElement>('[data-search-results]')!;
+  let pf: Pagefind | null = null;
+  const load = async () => {
+    if (pf) return pf;
+    const path = '/pagefind/pagefind.js';
+    pf = (await import(/* @vite-ignore */ path)) as Pagefind;
+    return pf;
+  };
+  const run = async (q: string) => {
+    list.innerHTML = '';
+    if (!q) { status.textContent = ''; return; }
+    status.textContent = 'Searching';
+    try {
+      const { results } = await (await load()).search(q);
+      const items = await Promise.all(results.slice(0, 10).map((r) => r.data()));
+      status.textContent = items.length
+        ? `${items.length} ${items.length === 1 ? 'article' : 'articles'} found.`
+        : 'Nothing found. Try a shorter or different word, or browse all articles.';
+      for (const item of items) {
+        const li = document.createElement('li');
+        const h = document.createElement('h2');
+        const a = document.createElement('a');
+        a.href = item.url;
+        a.textContent = item.meta.title;
+        h.append(a);
+        const p = document.createElement('p');
+        p.innerHTML = item.excerpt; // Pagefind escapes the text and adds <mark> only.
+        li.append(h, p);
+        list.append(li);
+      }
+    } catch {
+      status.textContent = 'Search works on the published site. In development, run npm run build first.';
+    }
+  };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    history.replaceState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname);
+    run(q);
+  });
+  const initial = new URLSearchParams(location.search).get('q');
+  if (initial) { input.value = initial; run(initial); }
+</script>

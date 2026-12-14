@@ -1,0 +1,15 @@
+---
+// A cover image, or the drawn stand-in from the approved mockups until Canva covers exist.
+interface Props { src?: string; alt?: string; tone?: 'brand' | 'accent'; class?: string; eager?: boolean }
+const { src, alt = '', tone = 'brand', class: cls = '', eager = false } = Astro.props;
+---
+{src ? (
+  <div class={`cover ${cls}`}><img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="1200" height="675" /></div>
+) : (
+  <div class={`cover cover--${tone} ${cls}`} aria-hidden="true">
+    <div class="cover__sun"></div>
+    <div class="cover__bar cover__bar--1"></div>
+    <div class="cover__bar cover__bar--2"></div>
+    <div class="cover__bar cover__bar--3"></div>
+  </div>
+)}

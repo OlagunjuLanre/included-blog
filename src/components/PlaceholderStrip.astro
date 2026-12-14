@@ -1,0 +1,5 @@
+---
+interface Props { what?: string }
+const { what = 'This is example content from the design kit.' } = Astro.props;
+---
+<div class="placeholder-strip" role="note"><p><strong>Placeholder.</strong> {what} Replace it before launch.</p></div>

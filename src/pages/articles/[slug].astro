@@ -1,0 +1,84 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import PillarTag from '../../components/PillarTag.astro';
+import ArticleMeta from '../../components/ArticleMeta.astro';
+import DiagnosisNote from '../../components/DiagnosisNote.astro';
+import HelpPanel from '../../components/HelpPanel.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import Sources from '../../components/Sources.astro';
+import ShareLinks from '../../components/ShareLinks.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import PlaceholderStrip from '../../components/PlaceholderStrip.astro';
+import { getArticles, relatedTo, type Article } from '../../lib/articles';
+import { getPillar, needsDiagnosisNote, needsHelpPanel } from '../../lib/pillars';
+import { isoDate, nextReviewDate, readingTime } from '../../lib/format';
+import { site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = await getArticles();
+  return all.map((article) => ({ params: { slug: article.id }, props: { article, all } }));
+}
+interface Props { article: Article; all: Article[] }
+const { article, all } = Astro.props;
+const { data } = article;
+const { Content } = await render(article);
+const pillar = getPillar(data.pillar);
+const minutes = readingTime(article.body);
+const showNote = data.diagnosisNote || needsDiagnosisNote.includes(data.pillar);
+const showHelp = data.helpPanel || needsHelpPanel.includes(data.pillar);
+const related = relatedTo(article, all);
+const url = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.summary,
+  datePublished: isoDate(data.publishDate),
+  dateModified: isoDate(data.lastReviewed),
+  author: { '@type': 'Person', name: site.author.name, jobTitle: site.author.role },
+  publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: new URL('/logos/includEd-logo.svg', Astro.site).toString() } },
+  articleSection: pillar.name,
+  keywords: data.tags.join(', '),
+  mainEntityOfPage: url.toString(),
+  image: new URL(data.cover ?? '/og-default.png', Astro.site).toString(),
+};
+---
+<Base title={data.title} description={data.summary} type="article" image={data.cover} imageAlt={data.coverAlt} jsonLd={jsonLd} noindex={data.placeholder}>
+  <div class="hero-cover-wrap">
+    <Cover src={data.cover} alt={data.coverAlt} tone={pillar.cover} class="cover--hero" eager />
+  </div>
+  <article class="measure article-main" data-pagefind-body>
+    {data.placeholder && <PlaceholderStrip what="This example article comes from the design kit: its text and sources are stand-ins." />}
+    <header class="article-head">
+      <PillarTag pillar={data.pillar} />
+      <h1 class="page-title">{data.title}</h1>
+      <ArticleMeta minutes={minutes} lastReviewed={data.lastReviewed} />
+    </header>
+    <p class="lede">{data.lede}</p>
+    {showNote && <DiagnosisNote />}
+    <div class="article-body ob-prose">
+      <Content />
+    </div>
+    {showHelp && <HelpPanel />}
+    <ShareLinks title={data.title} url={url} />
+    <NewsletterSignup id="signup-article" />
+    <AuthorBox />
+    <Sources sources={data.sources} lastReviewed={data.lastReviewed} nextReview={nextReviewDate(data.lastReviewed, data.nextReview)} reviewedBy={data.reviewedBy} />
+  </article>
+  {related.length > 0 && (
+    <section class="section section--line" aria-labelledby="related-title">
+      <div class="wrap">
+        <h2 class="section__title" id="related-title">Related articles</h2>
+        <ul class="card-grid">{related.map((a) => <li><ArticleCard article={a} /></li>)}</ul>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  @media (min-width: 768px) {
+    .hero-cover-wrap { max-width: 1120px; margin: 0 auto; padding: 40px 32px 0; }
+  }
+</style>

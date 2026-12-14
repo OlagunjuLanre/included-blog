@@ -1,0 +1,19 @@
+---
+// "Where to get help": Nigeria first, then the UK. TODO before launch: real routes (PRD F13,
+// "Where to get help" is still to be researched). Edit them in one place: src/lib/help.ts.
+import { help } from '../lib/help';
+interface Props { headingLevel?: 'h2' | 'h3' }
+const { headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+---
+<section class="ob-help" aria-labelledby="help-title">
+  <H class="ob-help__title" id="help-title">Where to get help</H>
+  <div class="ob-help__grid">
+    {help.map((place) => (
+      <div class="ob-help__place">
+        <h4>{place.name}</h4>
+        <p>{place.summary} <a class="ob-link" href={`/where-to-get-help/#${place.id}`}>See the list</a></p>
+      </div>
+    ))}
+  </div>
+</section>

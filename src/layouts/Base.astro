@@ -1,0 +1,20 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import type { ComponentProps } from 'astro/types';
+type Props = ComponentProps<typeof BaseHead>;
+const props = Astro.props;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head><BaseHead {...props} /></head>
+  <body>
+    <a class="skip-link ob-btn ob-btn--primary" href="#main">Skip to content</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

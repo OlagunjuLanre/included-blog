@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import AuthorBox from '../components/AuthorBox.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import PlaceholderStrip from '../components/PlaceholderStrip.astro';
+import { site } from '../lib/site';
+// TODO before launch: Olivia's own story, in her words (PRD F7). Then set aboutIsPlaceholder to false.
+const aboutIsPlaceholder = true;
+---
+<Base title="About Olivia" description={`${site.author.name}, ${site.author.role}. Why includEd exists and what it covers.`}>
+  <div class="measure section flow">
+    {aboutIsPlaceholder && <PlaceholderStrip what="The story on this page is a draft outline. Olivia writes the real one." />}
+    <h1 class="page-title">About me</h1>
+    <AuthorBox showBio={false} />
+    <div class="ob-prose" data-placeholder={aboutIsPlaceholder ? 'about' : undefined}>
+      <p class="ob-lede">I'm {site.author.name}. I write plain guides on learning differences for parents and teachers, in Nigeria first and the UK second.</p>
+      <h2>Why this work matters to me</h2>
+      <p>Draft: a few short paragraphs, in Olivia's own words, on why she started this work.</p>
+      <h2>What I'm studying</h2>
+      <p>I'm studying for an MSc in Psychology of Education. I'm not yet a qualified or registered practitioner, so nothing here is a diagnosis or advice about one child.</p>
+      <h2>includEd</h2>
+      <p>Draft: what includEd does, who it works with, and a link to it.</p>
+      <h2>Work with me</h2>
+      <p>I'm glad to hear about speaking, partnerships and media. <a href="/contact/">Get in touch</a>.</p>
+      {site.author.linkedin && <p><a href={site.author.linkedin} rel="noopener">Find me on LinkedIn</a></p>}
+    </div>
+    <NewsletterSignup id="signup-about" />
+  </div>
+</Base>

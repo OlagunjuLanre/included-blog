@@ -1,0 +1,75 @@
+---
+// PRD F3. Sends to Buttondown, which emails a confirmation link first (double opt-in).
+// Set PUBLIC_BUTTONDOWN_USERNAME to switch it on.
+import { site } from '../lib/site';
+interface Props { id: string; variant?: 'card' | 'band'; title?: string; headingLevel?: 'h2' | 'p' }
+const { id, variant = 'card', title = 'Get the next article', headingLevel = 'p' } = Astro.props;
+const H = headingLevel;
+const action = site.newsletterAction;
+---
+<form
+  class={`ob-signup ${variant === 'band' ? 'ob-signup--band' : ''}`}
+  method="post"
+  action={action || '/subscribe/'}
+  data-signup
+  data-connected={action ? 'true' : 'false'}
+  novalidate
+  aria-labelledby={`${id}-title`}
+>
+  <H class="ob-signup__title" id={`${id}-title`}>{title}</H>
+  <p class="ob-signup__lede">One clear, practical guide every two weeks. For parents and teachers.</p>
+  <input type="hidden" name="embed" value="1" />
+  <div data-fields>
+    <label class="ob-label" for={`${id}-email`}>Email address</label>
+    <div class="ob-signup__row">
+      <input class="ob-input" id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby={`${id}-error`} />
+      <button class="ob-btn ob-btn--primary" type="submit">Subscribe</button>
+    </div>
+    <p class="ob-error" id={`${id}-error`} hidden><span aria-hidden="true">!</span> <span data-error-text></span></p>
+  </div>
+  <p class="ob-success" data-success hidden role="status"><span aria-hidden="true">✓</span> Nearly done. Check your inbox and tap the link to confirm.</p>
+  <p class="ob-signup__fine">Free. Unsubscribe in one click. Your email is never shared. <a href="/privacy/">Privacy</a></p>
+</form>
+<script>
+  const looksLikeEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  document.querySelectorAll<HTMLFormElement>('form[data-signup]').forEach((form) => {
+    const input = form.querySelector<HTMLInputElement>('input[type=email]')!;
+    const err = form.querySelector<HTMLElement>('.ob-error')!;
+    const errText = form.querySelector<HTMLElement>('[data-error-text]')!;
+    const fields = form.querySelector<HTMLElement>('[data-fields]')!;
+    const success = form.querySelector<HTMLElement>('[data-success]')!;
+    const showError = (msg: string) => {
+      errText.textContent = msg;
+      err.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+    };
+    input.addEventListener('input', () => {
+      if (!err.hidden && looksLikeEmail(input.value.trim())) { err.hidden = true; input.removeAttribute('aria-invalid'); }
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const value = input.value.trim();
+      if (!value) return showError('Type your email address to subscribe.');
+      if (!value.includes('@')) return showError('Check your email address: it needs an @ sign.');
+      if (!looksLikeEmail(value)) return showError('Check your email address: it needs a full ending, like .com');
+      if (form.dataset.connected !== 'true') {
+        return showError("Sign-up isn't switched on yet. Please try again soon.");
+      }
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      btn.disabled = true;
+      btn.textContent = 'Sending';
+      try {
+        await fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' });
+        fields.hidden = true;
+        success.hidden = false;
+        success.setAttribute('tabindex', '-1');
+        success.focus();
+      } catch {
+        btn.disabled = false;
+        btn.textContent = 'Subscribe';
+        showError("That didn't go through. Check your connection and try again.");
+      }
+    });
+  });
+</script>

@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { getArticlesInPillar } from '../../lib/articles';
+import { pillars } from '../../lib/pillars';
+
+export function getStaticPaths() {
+  return pillars.map((p) => ({ params: { pillar: p.slug }, props: { pillar: p } }));
+}
+const { pillar } = Astro.props;
+const articles = await getArticlesInPillar(pillar.slug);
+---
+<Base title={pillar.name} description={pillar.blurb}>
+  <div class="wrap section">
+    <div class="flow" style="max-width: 744px">
+      <p><a href="/articles/">All articles</a></p>
+      <h1 class="page-title">{pillar.name}</h1>
+      <p class="lede">{pillar.blurb}</p>
+      <nav aria-label="Topics">
+        <ul class="chip-row">
+          <li><a class="ob-tag" href="/articles/">All topics</a></li>
+          {pillars.map((p) => <li><a class="ob-tag" href={`/topics/${p.slug}/`} aria-current={p.slug === pillar.slug ? 'page' : undefined}>{p.name}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+    <h2 class="visually-hidden">Articles in this topic</h2>
+    {articles.length > 0 ? (
+      <ul class="card-grid" style="margin-top: 40px">{articles.map((a) => <li><ArticleCard article={a} /></li>)}</ul>
+    ) : (
+      <div class="flow" style="max-width: 744px; margin-top: 40px">
+        <p>The first article in this topic is on its way. Subscribe and it will come to your inbox.</p>
+        <NewsletterSignup id="signup-topic" />
+      </div>
+    )}
+  </div>
+</Base>

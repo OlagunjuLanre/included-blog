@@ -1,0 +1,17 @@
+---
+import { site } from '../lib/site';
+interface Props { showBio?: boolean }
+const { showBio = true } = Astro.props;
+// TODO: Olivia's photo at /public/olivia.webp (square, under 50 KB), then set photo below.
+const photo: string | undefined = undefined;
+---
+<aside class="ob-author" aria-label="About the author">
+  <div class="ob-author__photo" aria-hidden={photo ? undefined : 'true'}>
+    {photo ? <img src={photo} alt={`${site.author.name}`} width="72" height="72" loading="lazy" /> : site.author.initial}
+  </div>
+  <div>
+    <p class="ob-author__name">{site.author.name}</p>
+    <p class="ob-author__role">{site.author.role}</p>
+    {showBio && <p>{site.author.shortBio} <a href="/about/">About me</a></p>}
+  </div>
+</aside>

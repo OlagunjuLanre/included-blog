@@ -1,0 +1,14 @@
+---
+import { site } from '../lib/site';
+import { formatDate, isoDate } from '../lib/format';
+interface Props { minutes: number; lastReviewed: Date }
+const { minutes, lastReviewed } = Astro.props;
+---
+<p class="ob-meta">
+  By <strong>{site.author.name}</strong> · {minutes} min read<br class="meta-break" />
+  <span class="meta-sep" aria-hidden="true"> · </span>Last reviewed <strong><time datetime={isoDate(lastReviewed)}>{formatDate(lastReviewed)}</time></strong>
+</p>
+<style>
+  .meta-sep { display: none; }
+  @media (min-width: 768px) { .meta-break { display: none; } .meta-sep { display: inline; } }
+</style>

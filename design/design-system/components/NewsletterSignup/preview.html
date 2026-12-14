@@ -1,0 +1,24 @@
+<!-- @dsCard group="Growth" height=620 subtitle="Card, error and success, footer band" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Literata:opsz,wght@7..72,600&display=swap"><style>html,body{margin:0;background:var(--paper)}</style></head>
+<body>
+<div class="ob-frame">
+<div class="ob-stack">
+<form class="ob-signup" onsubmit="return false">
+  <p class="ob-signup__title">Get the next article</p>
+  <p class="ob-signup__lede">One clear, practical guide every two weeks. For parents and teachers.</p>
+  <label class="ob-label" for="e1">Email address</label>
+  <input class="ob-input" id="e1" type="email" autocomplete="email" placeholder="you@example.com">
+  <div style="height:16px"></div>
+  <button class="ob-btn ob-btn--primary ob-btn--block">Subscribe</button>
+  <p class="ob-signup__fine">Free. Unsubscribe in one click. Your email is never shared.</p>
+</form>
+<form class="ob-signup" onsubmit="return false">
+  <label class="ob-label" for="e2">Email address</label>
+  <input class="ob-input" id="e2" type="email" value="olivia@gmail" aria-invalid="true" aria-describedby="e2err">
+  <p class="ob-error" id="e2err"><span aria-hidden="true">!</span> Check your email address: it needs a full ending, like .com</p>
+</form>
+<div class="ob-signup"><p class="ob-success"><span aria-hidden="true">✓</span> Nearly done. Check your inbox and tap the link to confirm.</p></div>
+</div>
+</div>
+</body></html>

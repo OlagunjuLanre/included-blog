@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles } from '../../lib/articles';
+import { pillars } from '../../lib/pillars';
+const articles = await getArticles();
+---
+<Base title="Articles" description="Every includEd guide, newest first, grouped into five topics.">
+  <div class="wrap section">
+    <div class="flow" style="max-width: 744px">
+      <h1 class="page-title">Articles</h1>
+      <p class="lede">Plain guides on learning differences, newest first. Pick a topic to narrow the list.</p>
+      <nav aria-label="Topics">
+        <ul class="chip-row">
+          <li><a class="ob-tag" href="/articles/" aria-current="page">All topics</a></li>
+          {pillars.map((p) => <li><a class="ob-tag" href={`/topics/${p.slug}/`}>{p.name}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+    <h2 class="visually-hidden">All articles</h2>
+    <ul class="card-grid" style="margin-top: 40px">{articles.map((a) => <li><ArticleCard article={a} /></li>)}</ul>
+  </div>
+</Base>

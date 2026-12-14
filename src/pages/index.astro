@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import { getArticles } from '../lib/articles';
+import { getPillar, pillars } from '../lib/pillars';
+import { readingTime } from '../lib/format';
+import { site } from '../lib/site';
+const articles = await getArticles();
+const [latest, ...rest] = articles;
+const latestPillar = latest ? getPillar(latest.data.pillar) : undefined;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  description: site.description,
+  url: Astro.site?.toString(),
+  author: { '@type': 'Person', name: site.author.name, jobTitle: site.author.role },
+};
+---
+<Base title={site.name} jsonLd={jsonLd}>
+  <div class="wrap intro">
+    <div class="intro__text">
+      <h1 class="page-title">Learning differences, explained in plain words.</h1>
+      <p class="lede">Clear, evidence-based guides for parents and teachers in Nigeria and the UK. What the signs are, what an assessment involves, and what support works.</p>
+      <div class="intro__actions">
+        <a class="ob-btn ob-btn--primary" href="/articles/">Read the articles</a>
+        <a class="ob-btn ob-btn--secondary" href="/subscribe/">Get the newsletter</a>
+      </div>
+    </div>
+    <div class="intro__who">
+      <div class="ob-author__photo" aria-hidden="true">{site.author.initial}</div>
+      <p><strong>{site.author.name}</strong><br /><span class="muted">{site.author.role}</span><br /><a href="/about/">About me</a></p>
+    </div>
+  </div>
+
+  {latest && latestPillar && (
+    <section class="wrap" aria-labelledby="latest-title">
+      <h2 class="section__title" id="latest-title">Latest article</h2>
+      <a class="feature" href={`/articles/${latest.id}/`}>
+        <Cover src={latest.data.cover} alt="" tone={latestPillar.cover} eager />
+        <div class="feature__body">
+          <span class="ob-tag">{latestPillar.name}</span>
+          <h3 class="feature__title">{latest.data.title}</h3>
+          <p>{latest.data.summary}</p>
+          <span class="ob-meta">{readingTime(latest.body)} min read</span>
+        </div>
+      </a>
+    </section>
+  )}
+
+  <section class="wrap section" aria-labelledby="topics-title">
+    <h2 class="section__title" id="topics-title">Five topics</h2>
+    <ul class="pillar-list">
+      {pillars.map((p) => (
+        <li><a href={`/topics/${p.slug}/`}><span class="pillar-list__name">{p.name}</span><span class="pillar-list__blurb">{p.blurb}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  {rest.length > 0 && (
+    <section class="wrap" aria-labelledby="more-title">
+      <h2 class="section__title" id="more-title">More to read</h2>
+      <ul class="card-grid">{rest.slice(0, 6).map((a) => <li><ArticleCard article={a} /></li>)}</ul>
+      <p style="margin-top: 24px"><a href="/articles/">See all articles</a></p>
+    </section>
+  )}
+
+  <section class="wrap section">
+    <NewsletterSignup id="signup-home" variant="band" headingLevel="h2" />
+  </section>
+</Base>

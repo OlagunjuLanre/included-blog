@@ -1,0 +1,37 @@
+{
+  "name": "included-blog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build && node scripts/optimize-images.mjs && pagefind --site dist",
+    "preview": "astro preview --port 4321",
+    "check": "astro check",
+    "check:launch": "node scripts/check-launch.mjs",
+    "check:copy": "node scripts/check-copy.mjs",
+    "test:e2e": "playwright test",
+    "icons": "node scripts/icons.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource/literata": "^5.3.1",
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.64.1",
+    "pagefind": "^1.6.0",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "playwright-core": "1.64.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

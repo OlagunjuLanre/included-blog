@@ -1,0 +1,31 @@
+/* includEd Blog design tokens, generated from tokens.json (Forest editorial). */
+:root {
+  --paper: #fbf8ef;
+  --surface: #ffffff;
+  --ink: #1f2a22;
+  --ink-muted: #505c53;
+  --line: #e2dccb;
+  --field: #7a857c;
+  --brand: #2d5a3d;
+  --brand-tint: #e5efe6;
+  --accent: #9a4f00;
+  --accent-tint: #fcedd2;
+  --sun: #e8a93a;
+  --danger: #a12c2c;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-10: 40px;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --font-display: Literata, Georgia, "Times New Roman", serif;
+  --font-body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+}
+.display { font-family: var(--font-display); font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.01em; }
+.heading-1 { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: 600; }
+.heading-2 { font-family: var(--font-display); font-size: 24px; line-height: 32px; font-weight: 600; }
+.heading-3 { font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 600; }
+.body { font-family: var(--font-body); font-size: 18px; line-height: 29px; font-weight: 400; letter-spacing: 0.01em; }
+.body-bold { font-family: var(--font-body); font-size: 18px; line-height: 29px; font-weight: 700; letter-spacing: 0.01em; }
+.meta { font-family: var(--font-body); font-size: 16px; line-height: 24px; font-weight: 400; }

@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactNotice from '../components/ContactNotice.astro';
+import { site } from '../lib/site';
+const action = site.contactAction;
+---
+<Base title="Contact" description="Speaking, partnership and media enquiries for Olivia at includEd.">
+  <div class="measure section flow">
+    <h1 class="page-title">Contact</h1>
+    <ContactNotice />
+    <form class="form-card" method="post" action={action || '/contact/'} data-contact data-connected={action ? 'true' : 'false'} novalidate>
+      <div class="field">
+        <label class="ob-label" for="c-name">Your name</label>
+        <input class="ob-input" id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-error" />
+        <p class="ob-error" id="c-name-error" hidden><span aria-hidden="true">!</span> <span>Add your name so I know who to reply to.</span></p>
+      </div>
+      <div class="field">
+        <label class="ob-label" for="c-email">Email address</label>
+        <input class="ob-input" id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="c-email-error" />
+        <p class="ob-error" id="c-email-error" hidden><span aria-hidden="true">!</span> <span>Check your email address: it needs an @ and a full ending, like .com</span></p>
+      </div>
+      <div class="field">
+        <label class="ob-label" for="c-topic">What is it about?</label>
+        <select class="ob-input" id="c-topic" name="topic">
+          <option>Speaking or a workshop</option>
+          <option>Partnership</option>
+          <option>Media or a podcast</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="ob-label" for="c-message">Your message</label>
+        <p class="field__hint" id="c-message-hint">A few lines is plenty: who you are, what you have in mind, and any dates.</p>
+        <textarea class="ob-input" id="c-message" name="message" required aria-describedby="c-message-hint c-message-error"></textarea>
+        <p class="ob-error" id="c-message-error" hidden><span aria-hidden="true">!</span> <span>Add a short message.</span></p>
+      </div>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+      <div class="field">
+        <button class="ob-btn ob-btn--primary" type="submit">Send message</button>
+      </div>
+      <p class="ob-success form-status" data-success hidden role="status" tabindex="-1"><span aria-hidden="true">✓</span> Thank you. Your message is on its way, and I'll reply by email.</p>
+      <p class="ob-error form-status" data-fail hidden role="alert"><span aria-hidden="true">!</span> <span data-fail-text></span></p>
+    </form>
+  </div>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-contact]');
+  if (form) {
+    const checks: [string, (v: string) => boolean][] = [
+      ['c-name', (v) => v.length > 0],
+      ['c-email', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)],
+      ['c-message', (v) => v.length > 0],
+    ];
+    const fail = form.querySelector<HTMLElement>('[data-fail]')!;
+    const failText = form.querySelector<HTMLElement>('[data-fail-text]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      fail.hidden = true;
+      let first: HTMLElement | null = null;
+      for (const [id, ok] of checks) {
+        const el = document.getElementById(id) as HTMLInputElement;
+        const err = document.getElementById(`${id}-error`)!;
+        const good = ok(el.value.trim());
+        err.hidden = good;
+        if (good) el.removeAttribute('aria-invalid');
+        else { el.setAttribute('aria-invalid', 'true'); first ??= el; }
+      }
+      if (first) return first.focus();
+      if (form.dataset.connected !== 'true') {
+        failText.textContent = "The contact form isn't switched on yet. Please try again soon.";
+        fail.hidden = false;
+        return;
+      }
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      btn.disabled = true;
+      btn.textContent = 'Sending';
+      try {
+        await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, mode: 'no-cors' });
+        form.querySelectorAll<HTMLElement>('.field').forEach((f) => (f.hidden = true));
+        const ok = form.querySelector<HTMLElement>('[data-success]')!;
+        ok.hidden = false;
+        ok.focus();
+      } catch {
+        btn.disabled = false;
+        btn.textContent = 'Send message';
+        failText.textContent = "That didn't go through. Check your connection and try again.";
+        fail.hidden = false;
+      }
+    });
+  }
+</script>
