@@ -82,7 +82,7 @@ Set `draft: true` to keep an article out of the built site. Uploaded pictures go
 3. Olivia's own story on the About page, and her LinkedIn and includEd links (`src/lib/site.ts`).
 4. Newsletter: create Olivia's Buttondown account, keep double opt-in on in its settings, and set `PUBLIC_BUTTONDOWN_USERNAME` (see `.env.example`). For now you send each new article from Buttondown by hand (docs/setup.md, "Sending a new article"); its RSS-to-email add-on can take over later.
    Contact: choose a form service and set `PUBLIC_CONTACT_ACTION`, then name it in the privacy policy. Until each is set, its form says it isn't switched on yet. Have the privacy policy checked for GDPR and the NDPA.
-5. Buy the domain and set `SITE_URL`.
+5. Buy the domain (oliviaeze.com and oliviaeze.co.uk were free in December 2026) and set `SITE_URL`. Then add `public/robots.txt` that allows everything and gives `https://<domain>/sitemap-index.xml`.
 6. Run a mobile Lighthouse audit on the deployed site, and test a paragraph of Yoruba in both fonts before any Yoruba content.
 
 ## Notes

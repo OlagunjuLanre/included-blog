@@ -23,6 +23,10 @@ const site = await readFile('src/lib/site.ts', 'utf8');
 if (/linkedin: ''/.test(site)) problems.push('src/lib/site.ts: LinkedIn link missing');
 if (/includedUrl: ''/.test(site)) problems.push('src/lib/site.ts: includEd link missing');
 
+// Search engines read /robots.txt first. Add it once the final domain is set, pointing at /sitemap-index.xml.
+if (!(await readdir('public')).includes('robots.txt'))
+  problems.push('public/robots.txt: missing (allow everything and give the sitemap address on the final domain)');
+
 for (const v of ['SITE_URL', 'PUBLIC_BUTTONDOWN_USERNAME', 'PUBLIC_CONTACT_ACTION'])
   if (!process.env[v]) problems.push(`environment: ${v} is not set`);
 
