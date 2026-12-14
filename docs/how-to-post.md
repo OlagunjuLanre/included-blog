@@ -60,7 +60,8 @@ When it's ready, switch it off and tap **Save** again.
 
 ## The newsletter
 
-Subscribers get your new article by email. You don't need to do anything.
+Lanre sends your new article to subscribers by email. You don't need to do anything.
+If you have a tip or a useful link to go with it, send it to him.
 
 ## Rules to keep
 
