@@ -30,8 +30,8 @@ How it fits together: Pages CMS saves her post to the GitHub repo, Vercel sees t
 
 ## 4. Buttondown
 
-1. Create the account for Olivia. The username becomes the newsletter address, `buttondown.com/<username>`. Up to 100 subscribers is free.
-2. Settings → General: Author "Olivia" (the From name) and a one-line description.
+1. Create the account for Olivia. The username becomes the newsletter address, `buttondown.com/<username>`, so use `oliviaeze` to match the site. Up to 100 subscribers is free.
+2. Settings → General: Author "Olivia Eze" (the From name) and a one-line description, for example "One calm email a fortnight: new guides and stories from Olivia Eze."
 3. Make sure new subscribers must confirm by email (double opt-in). The site's "Check your inbox" message and the privacy page depend on it.
 4. Turn off open and click tracking. The privacy page says there is no tracking.
 5. Compare the form address in Buttondown's embed settings with `https://buttondown.com/api/emails/embed-subscribe/<username>`, which the site builds from `PUBLIC_BUTTONDOWN_USERNAME`.
