@@ -1,20 +1,22 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getArticles } from '../lib/articles';
+import { getAllPosts, postUrl } from '../lib/posts';
+import { kindOfCollection } from '../lib/kinds';
 import { site } from '../lib/site';
 
+// Every kind of post, newest first. Example posts from the design kit stay out.
 export async function GET(context: APIContext) {
-  const articles = (await getArticles()).filter((a) => !a.data.placeholder);
+  const posts = (await getAllPosts()).filter((p) => !p.data.placeholder);
   return rss({
     title: site.name,
     description: site.description,
     site: context.site!,
-    items: articles.map((a) => ({
-      title: a.data.title,
-      description: a.data.summary,
-      pubDate: a.data.publishDate,
-      link: `/articles/${a.id}/`,
-      categories: a.data.tags,
+    items: posts.map((p) => ({
+      title: p.data.title,
+      description: p.data.summary,
+      pubDate: p.data.publishDate,
+      link: postUrl(p),
+      categories: [kindOfCollection(p.collection).name, ...p.data.tags],
     })),
     customData: '<language>en-gb</language>',
   });

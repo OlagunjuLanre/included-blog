@@ -1,0 +1,33 @@
+---
+// The list page for one kind of post: /stories/, /school-life/, /fitness/ (and /articles/ with topics).
+import Base from './Base.astro';
+import KindTag from '../components/KindTag.astro';
+import PostCard from '../components/PostCard.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import { getPosts, type Post } from '../lib/posts';
+import { getKind, type KindSlug } from '../lib/kinds';
+interface Props { kind: KindSlug; posts?: Post[]; title?: string; intro?: string }
+const k = getKind(Astro.props.kind);
+const posts = Astro.props.posts ?? ((await getPosts(k.collection)) as Post[]);
+const title = Astro.props.title ?? k.name;
+const intro = Astro.props.intro ?? k.listIntro;
+---
+<Base title={title} description={intro}>
+  <div class="wrap section">
+    <div class="kind-head">
+      <KindTag kind={k.slug} />
+      <h1 class="page-title">{title}</h1>
+      <p class="lede">{intro}</p>
+      <slot name="filters" />
+    </div>
+    <h2 class="visually-hidden">All {k.name.toLowerCase()} posts</h2>
+    {posts.length > 0 ? (
+      <ul class="post-grid" style="margin-top: 40px">{posts.map((p) => <li><PostCard post={p} /></li>)}</ul>
+    ) : (
+      <div class="flow" style="max-width: 744px; margin-top: 40px">
+        <p>The first post here is on its way. Subscribe and it will come to your inbox.</p>
+        <NewsletterSignup id="signup-kind" />
+      </div>
+    )}
+  </div>
+</Base>

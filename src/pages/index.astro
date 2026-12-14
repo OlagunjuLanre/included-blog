@@ -1,15 +1,12 @@
 ---
+// Home (HANDOFF section 5): hero, the four kinds, latest posts, "Hi, I'm Olivia", sign-up.
 import Base from '../layouts/Base.astro';
-import Cover from '../components/Cover.astro';
-import ArticleCard from '../components/ArticleCard.astro';
+import PostCard from '../components/PostCard.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
-import { getArticles } from '../lib/articles';
-import { getPillar, pillars } from '../lib/pillars';
-import { readingTime } from '../lib/format';
+import { getAllPosts } from '../lib/posts';
+import { kinds } from '../lib/kinds';
 import { site } from '../lib/site';
-const articles = await getArticles();
-const [latest, ...rest] = articles;
-const latestPillar = latest ? getPillar(latest.data.pillar) : undefined;
+const latest = (await getAllPosts()).slice(0, 6);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -20,54 +17,55 @@ const jsonLd = {
 };
 ---
 <Base title={site.name} jsonLd={jsonLd}>
-  <div class="wrap intro">
-    <div class="intro__text">
-      <h1 class="page-title">Learning differences, explained in plain words.</h1>
-      <p class="lede">Clear, evidence-based guides for parents and teachers in Nigeria and the UK. What the signs are, what an assessment involves, and what support works.</p>
-      <div class="intro__actions">
-        <a class="ob-btn ob-btn--primary" href="/articles/">Read the articles</a>
-        <a class="ob-btn ob-btn--secondary" href="/subscribe/">Get the newsletter</a>
+  <section class="wrap home-hero" aria-labelledby="hero-title">
+    <div class="home-hero__text">
+      <p class="home-hero__eyebrow">Educational psychology, in plain words</p>
+      <h1 class="page-title" id="hero-title">Every child learns differently. Let's understand how.</h1>
+      <p class="lede">Guides for parents and teachers, stories from the classroom, notes from my MSc in Manchester, and how I stay active along the way. Written so anyone can read them.</p>
+      <div class="home-hero__actions">
+        <a class="ob-btn ob-btn--primary" href="/articles/">Start with the guides</a>
+        <a class="ob-btn ob-btn--secondary" href="/stories/">Read a story</a>
       </div>
     </div>
-    <div class="intro__who">
-      <div class="ob-author__photo" aria-hidden="true">{site.author.initial}</div>
-      <p><strong>{site.author.name}</strong><br /><span class="muted">{site.author.role}</span><br /><a href="/about/">About me</a></p>
+    <div class="home-hero__art" aria-hidden="true">
+      <span class="home-hero__sun"></span><span class="home-hero__bar3"></span><span class="home-hero__bar2"></span><span class="home-hero__bar1"></span><span class="home-hero__ground"></span>
     </div>
-  </div>
+  </section>
 
-  {latest && latestPillar && (
-    <section class="wrap" aria-labelledby="latest-title">
-      <h2 class="section__title" id="latest-title">Latest article</h2>
-      <a class="feature" href={`/articles/${latest.id}/`}>
-        <Cover src={latest.data.cover} alt="" tone={latestPillar.cover} eager />
-        <div class="feature__body">
-          <span class="ob-tag">{latestPillar.name}</span>
-          <h3 class="feature__title">{latest.data.title}</h3>
-          <p>{latest.data.summary}</p>
-          <span class="ob-meta">{readingTime(latest.body)} min read</span>
-        </div>
-      </a>
-    </section>
-  )}
-
-  <section class="wrap section" aria-labelledby="topics-title">
-    <h2 class="section__title" id="topics-title">Five topics</h2>
-    <ul class="pillar-list">
-      {pillars.map((p) => (
-        <li><a href={`/topics/${p.slug}/`}><span class="pillar-list__name">{p.name}</span><span class="pillar-list__blurb">{p.blurb}</span></a></li>
+  <section class="wrap home-section" aria-labelledby="kinds-title">
+    <h2 class="home-section__title" id="kinds-title">What you'll find here</h2>
+    <ul class="kind-tiles">
+      {kinds.map((k) => (
+        <li>
+          <a class={`kind-tile kind-tile--${k.slug}`} href={`/${k.slug}/`}>
+            <span class="kind-tile__name">{k.name}</span>
+            <span>{k.blurb}</span>
+            <span class="kind-tile__link">{k.tileLink}</span>
+          </a>
+        </li>
       ))}
     </ul>
   </section>
 
-  {rest.length > 0 && (
-    <section class="wrap" aria-labelledby="more-title">
-      <h2 class="section__title" id="more-title">More to read</h2>
-      <ul class="card-grid">{rest.slice(0, 6).map((a) => <li><ArticleCard article={a} /></li>)}</ul>
-      <p style="margin-top: 24px"><a href="/articles/">See all articles</a></p>
+  {latest.length > 0 && (
+    <section class="wrap home-section" aria-labelledby="latest-title">
+      <h2 class="home-section__title" id="latest-title">Latest posts</h2>
+      <ul class="post-grid">{latest.map((p) => <li><PostCard post={p} /></li>)}</ul>
     </section>
   )}
 
+  <section class="hello-band" aria-labelledby="hello-title">
+    <div class="wrap hello-band__inner">
+      <img class="hello-band__photo" src={site.author.photo.large} alt={site.author.name} width="140" height="140" loading="lazy" decoding="async" />
+      <div class="hello-band__text">
+        <h2 id="hello-title">Hi, I'm Olivia</h2>
+        <p>I'm an MSc Psychology of Education student in Manchester and the founder of includEd. I write about how children learn, so parents and teachers in Nigeria and the UK can support them with confidence.</p>
+        <a href="/about/">More about me</a>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap section">
-    <NewsletterSignup id="signup-home" variant="band" headingLevel="h2" />
+    <NewsletterSignup id="signup-home" headingLevel="h2" title="One calm email a fortnight" lede="New guides and stories, nothing else. Unsubscribe any time." />
   </section>
 </Base>

@@ -1,7 +1,7 @@
 # One-time setup (Lanre)
 
 After this, Olivia posts through Pages CMS with an email invitation and never needs GitHub, Vercel or you.
-How it fits together: Pages CMS saves her article to the GitHub repo, Vercel sees the change and rebuilds the site (about a minute), and you send each new article to subscribers from Buttondown by hand (section 4).
+How it fits together: Pages CMS saves her post to the GitHub repo, Vercel sees the change and rebuilds the site (about a minute), and you send each new post to subscribers from Buttondown by hand (section 4).
 
 ## 1. GitHub
 
@@ -22,7 +22,7 @@ How it fits together: Pages CMS saves her article to the GitHub repo, Vercel see
 ## 3. Pages CMS
 
 1. Sign in at app.pagescms.org with GitHub and install its GitHub App on the repo only.
-2. Open the repo. It reads `.pages.yml` and shows Articles.
+2. Open the repo. It reads `.pages.yml` and shows four kinds of post: Articles, Stories, School life and Fitness.
 3. Collaborators → Invite collaborator → Olivia's email address. She signs in with that address; she doesn't need a GitHub account.
 4. Try it yourself first: create a test article with the draft switch on, save, check Vercel builds, then delete it.
 
@@ -41,7 +41,7 @@ How it fits together: Pages CMS saves her article to the GitHub repo, Vercel see
 
 RSS-to-email is a paid add-on (+$9 a month, December 2026), so for now you send each article yourself. Olivia doesn't need a Buttondown login.
 
-- **Knowing there's a new article:** add `https://<site>/rss.xml` to any feed reader on your phone. Example articles from the design kit are left out of the feed.
+- **Knowing there's a new post:** add `https://<site>/rss.xml` to any feed reader on your phone. The feed has every kind of post. Example posts are left out of it.
 - **Sending it:** in Buttondown, write a new email. Subject: the article title. Body: the summary, one practical tip, one useful link, and the article link ("Read the article"). That's the PRD's newsletter: the new article, one tip and one link, every two weeks.
 - Ask Olivia for the tip and the link, or take them from the article.
 
@@ -50,7 +50,7 @@ If sending by hand becomes a chore, turn on RSS-to-email at `https://buttondown.
 ## 5. Before launch
 
 Run `npm run check:launch` and work through the list (README, "Before launch").
-Before inviting Olivia, delete the four example articles in `src/content/articles/` (or she can delete them in Pages CMS).
+Before inviting Olivia, delete the example posts: four articles in `src/content/articles/` and one each in `src/content/stories/`, `src/content/school-life/` and `src/content/fitness/` (or she can delete them in Pages CMS).
 
 ## Not confirmed
 

@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Search" description="Search every includEd article.">
+<Base title="Search" description="Search every post: articles, stories, school notes and fitness.">
   <div class="measure section">
     <h1 class="page-title">Search</h1>
     <form role="search" class="flow" style="margin-top: 24px" action="/search/" method="get" data-search>
       <div>
-        <label class="ob-label" for="q">Search the articles</label>
+        <label class="ob-label" for="q">Search the blog</label>
         <div class="ob-signup__row">
           <input class="ob-input" id="q" name="q" type="search" autocomplete="off" placeholder="For example: dyslexia signs" />
           <button class="ob-btn ob-btn--primary" type="submit">Search</button>
@@ -15,7 +15,7 @@ import Base from '../layouts/Base.astro';
     </form>
     <p role="status" class="muted" style="margin-top: 24px" data-search-status></p>
     <ul class="search-results" data-search-results></ul>
-    <noscript><p>Search needs JavaScript. You can also browse <a href="/articles/">all articles</a>.</p></noscript>
+    <noscript><p>Search needs JavaScript. You can also browse the <a href="/articles/">articles</a> and <a href="/stories/">stories</a>.</p></noscript>
   </div>
 </Base>
 <script>
@@ -40,8 +40,8 @@ import Base from '../layouts/Base.astro';
       const { results } = await (await load()).search(q);
       const items = await Promise.all(results.slice(0, 10).map((r) => r.data()));
       status.textContent = items.length
-        ? `${items.length} ${items.length === 1 ? 'article' : 'articles'} found.`
-        : 'Nothing found. Try a shorter or different word, or browse all articles.';
+        ? `${items.length} ${items.length === 1 ? 'post' : 'posts'} found.`
+        : 'Nothing found. Try a shorter or different word, or browse the articles.';
       for (const item of items) {
         const li = document.createElement('li');
         const h = document.createElement('h2');

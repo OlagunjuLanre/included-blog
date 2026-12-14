@@ -1,0 +1,44 @@
+---
+import { render } from 'astro:content';
+import PostPage from '../../layouts/PostPage.astro';
+import KindTag from '../../components/KindTag.astro';
+import PostByline from '../../components/PostByline.astro';
+import PlaceholderStrip from '../../components/PlaceholderStrip.astro';
+import { getPosts, postMinutes, type PostOf } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getPosts('fitness')).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+interface Props { post: PostOf<'fitness'> }
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+---
+<PostPage post={post} authorLine="Writing about learning, school life and staying well">
+  <div slot="band" class="post-band post-band--fitness">
+    <div class="measure post-band__inner">
+      <KindTag kind="fitness" onTint />
+      <h1 class="page-title">{data.title}</h1>
+      <PostByline minutes={postMinutes(post)} date={data.publishDate} />
+    </div>
+  </div>
+  {data.placeholder && <PlaceholderStrip what="This example post comes from the design canvas. Olivia writes the real plan and how it felt." />}
+  <p>{data.intro}</p>
+  {data.plan.length > 0 && (
+    <section class="post-box post-box--card" aria-labelledby="plan-title">
+      <h2 id="plan-title">This week's plan</h2>
+      <ul class="plan-rows">{data.plan.map((d) => <li><span class="plan-rows__day">{d.day}</span><span>{d.activity}</span></li>)}</ul>
+    </section>
+  )}
+  {post.body?.trim() && (
+    <>
+      <h2>How it felt</h2>
+      <div class="post-body ob-prose"><Content /></div>
+    </>
+  )}
+  {data.pullQuote && <blockquote class="pull-quote"><p>{data.pullQuote}</p></blockquote>}
+  <aside class="post-box post-box--accent" aria-label="My routine, not medical advice">
+    <p class="post-box__title">My routine, not medical advice</p>
+    <p>Check with a doctor before starting something new, especially if you have a health condition.</p>
+  </aside>
+</PostPage>

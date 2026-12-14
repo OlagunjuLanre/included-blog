@@ -6,7 +6,7 @@ const u = encodeURIComponent(url.toString());
 const t = encodeURIComponent(title);
 ---
 <div class="share" data-share>
-  <p class="share__title" id="share-title">Share this article</p>
+  <p class="share__title" id="share-title">Share this post</p>
   <a href={`https://wa.me/?text=${t}%20${u}`} rel="noopener" target="_blank" aria-describedby="share-title">WhatsApp<span class="visually-hidden"> (opens a new tab)</span></a>
   <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`} rel="noopener" target="_blank">LinkedIn<span class="visually-hidden"> (opens a new tab)</span></a>
   <a href={`https://x.com/intent/post?text=${t}&url=${u}`} rel="noopener" target="_blank">X<span class="visually-hidden"> (opens a new tab)</span></a>

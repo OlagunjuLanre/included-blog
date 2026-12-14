@@ -21,3 +21,10 @@ export function nextReviewDate(lastReviewed: Date, nextReview?: Date) {
   d.setUTCFullYear(d.getUTCFullYear() + 1);
   return d;
 }
+
+const shortFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const shortMonthFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+/** "28 Nov 2026", for cards and bylines. */
+export const formatShort = (d: Date) => shortFmt.format(d);
+/** "Dec 2026", for "Reviewed Dec 2026" on article cards. */
+export const formatShortMonth = (d: Date) => shortMonthFmt.format(d);

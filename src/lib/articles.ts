@@ -1,12 +1,10 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import type { PillarSlug } from './pillars';
+import { getPosts } from './posts';
 
 export type Article = CollectionEntry<'articles'>;
 
-export async function getArticles(): Promise<Article[]> {
-  const all = await getCollection('articles', (a) => import.meta.env.DEV || !a.data.draft);
-  return all.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
-}
+export const getArticles = () => getPosts('articles');
 
 export async function getArticlesInPillar(pillar: PillarSlug) {
   return (await getArticles()).filter((a) => a.data.pillar === pillar);

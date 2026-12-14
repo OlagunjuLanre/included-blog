@@ -1,0 +1,60 @@
+---
+import { render } from 'astro:content';
+import PostPage from '../../layouts/PostPage.astro';
+import KindTag from '../../components/KindTag.astro';
+import PostByline from '../../components/PostByline.astro';
+import PlaceholderStrip from '../../components/PlaceholderStrip.astro';
+import { getPosts, postMinutes, type PostOf } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const all = await getPosts('schoolLife');
+  // Newest first, so the post after this one in the list is the week before.
+  return all.map((post, i) => ({ params: { slug: post.id }, props: { post, previous: all[i + 1] } }));
+}
+interface Props { post: PostOf<'schoolLife'>; previous?: PostOf<'schoolLife'> }
+const { post, previous } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const when = [data.term, data.week ? `Week ${data.week}` : ''].filter(Boolean).join(' · ');
+const prevLabel = previous?.data.week ? `Week ${previous.data.week}` : 'Previous note';
+---
+<PostPage post={post}>
+  {data.placeholder && <PlaceholderStrip what="This example note comes from the design canvas. Olivia writes the real ones." />}
+  <div class="post-card__top"><KindTag kind="school-life" />{when && <span class="term-week">{when}</span>}</div>
+  <h1 class="page-title">{data.title}</h1>
+  <PostByline minutes={postMinutes(post)} date={data.publishDate} />
+  {data.inShort.length > 0 && (
+    <aside class="post-box post-box--sun" aria-labelledby="in-short">
+      <p class="post-box__title" id="in-short">In short</p>
+      <ul>{data.inShort.map((l) => <li>{l}</li>)}</ul>
+    </aside>
+  )}
+  {data.learned.length > 0 && (
+    <>
+      <h2>{data.learned.length === 3 ? 'Three things I learned' : 'What I learned'}</h2>
+      <ol class="learned">{data.learned.map((l) => <li><span>{l}</span></li>)}</ol>
+    </>
+  )}
+  {data.tryInClass && (
+    <>
+      <h2>Try it in class</h2>
+      <p>{data.tryInClass}</p>
+    </>
+  )}
+  {post.body?.trim() && <div class="post-body ob-prose"><Content /></div>}
+  {data.reading.length > 0 && (
+    <section class="post-box post-box--card" aria-labelledby="reading-title">
+      <h2 id="reading-title">What I'm reading</h2>
+      {data.reading.map((r) => (
+        <div class="reading-item">
+          <p class="reading-item__title">{r.url ? <a href={r.url} rel="noopener">{r.title}</a> : r.title}</p>
+          {r.detail && <p class="ob-meta">{r.detail}</p>}
+        </div>
+      ))}
+    </section>
+  )}
+  <nav class="post-pager" aria-label="More school notes">
+    {previous ? <a href={`/school-life/${previous.id}/`}>{prevLabel}</a> : <span></span>}
+    <a href="/school-life/">All school notes</a>
+  </nav>
+</PostPage>

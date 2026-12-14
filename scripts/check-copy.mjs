@@ -25,5 +25,9 @@ for await (const file of walk('src')) {
     for (const [re, why] of rules) if (re.test(line) && !/^\s*(\/\/|\*)/.test(line)) problems.push(`${file}:${i + 1}: ${why}\n    ${line.trim()}`);
   });
 }
+// The author line is fixed (design/olivia-eze/HANDOFF.md, section 8).
+const siteTs = await readFile('src/lib/site.ts', 'utf8');
+if (!siteTs.includes("role: 'MSc Psychology of Education student and founder of includEd'"))
+  problems.push('src/lib/site.ts: the author line must read "MSc Psychology of Education student and founder of includEd"');
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 console.log('Copy rules pass.');

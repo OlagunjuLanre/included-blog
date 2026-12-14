@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import PostPage from '../../layouts/PostPage.astro';
+import KindTag from '../../components/KindTag.astro';
+import PostByline from '../../components/PostByline.astro';
+import PlaceholderStrip from '../../components/PlaceholderStrip.astro';
+import { getPosts, postMinutes, type PostOf } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getPosts('stories')).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+interface Props { post: PostOf<'stories'> }
+const { post } = Astro.props;
+const { data } = post;
+// The pull quote goes in after the body's second paragraph (src/lib/remark-pull-quote.mjs).
+const { Content } = await render(post);
+---
+<PostPage post={post}>
+  <div slot="band" class="post-band post-band--stories">
+    <div class="measure post-band__inner">
+      <KindTag kind="stories" onTint />
+      <h1 class="page-title">{data.title}</h1>
+      <PostByline minutes={postMinutes(post)} date={data.publishDate} />
+    </div>
+  </div>
+  {data.placeholder && <PlaceholderStrip what="This example story comes from the design canvas. Olivia writes the real ones." />}
+  <p class="story-opening">{data.opening}</p>
+  <div class="post-body ob-prose"><Content /></div>
+  {data.takeaway && (
+    <aside class="post-box post-box--card" aria-labelledby="takeaway-title">
+      <h2 id="takeaway-title">What I took from this</h2>
+      <p>{data.takeaway}</p>
+      {data.takeawayLink?.url && <p><a href={data.takeawayLink.url}><strong>{data.takeawayLink.label ?? 'Read more'}</strong></a></p>}
+    </aside>
+  )}
+  <p class="post-privacy">Names and details have been changed to protect the child's privacy.</p>
+  <section class="share-story" aria-labelledby="share-story-title">
+    <h2 id="share-story-title">Have a story to share?</h2>
+    <p>Parents and teachers can send theirs. I'll always ask before publishing anything.</p>
+    <a class="ob-btn ob-btn--secondary" href="/contact/?topic=story">Share your story</a>
+  </section>
+</PostPage>

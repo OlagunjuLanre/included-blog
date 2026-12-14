@@ -4,10 +4,11 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const problems = [];
-const dir = 'src/content/articles';
-for (const f of await readdir(dir)) {
+for (const dir of ['src/content/articles', 'src/content/stories', 'src/content/school-life', 'src/content/fitness'])
+for (const f of await readdir(dir).catch(() => [])) {
   const text = await readFile(join(dir, f), 'utf8');
-  if (/^placeholder:\s*true/m.test(text)) problems.push(`${dir}/${f}: example article (placeholder: true)`);
+  if (/^placeholder:\s*true/m.test(text)) problems.push(`${dir}/${f}: example post (placeholder: true)`);
+  if (/\[(?:SOURCE|PAPER OR BOOK TITLE|Example)/.test(text)) problems.push(`${dir}/${f}: still has a [placeholder] to fill in`);
   if (/^reviewedBy:/m.test(text) === false && /^pillar:\s*assessment-and-diagnosis/m.test(text))
     problems.push(`${dir}/${f}: assessment article without reviewedBy (PRD asks for expert review)`);
 }
@@ -21,8 +22,6 @@ for (const [file, re, why] of flags) if (re.test(await readFile(file, 'utf8'))) 
 const site = await readFile('src/lib/site.ts', 'utf8');
 if (/linkedin: ''/.test(site)) problems.push('src/lib/site.ts: LinkedIn link missing');
 if (/includedUrl: ''/.test(site)) problems.push('src/lib/site.ts: includEd link missing');
-const author = await readFile('src/components/AuthorBox.astro', 'utf8');
-if (/const photo: string \| undefined = undefined/.test(author)) problems.push('src/components/AuthorBox.astro: Olivia\'s photo not added');
 
 for (const v of ['SITE_URL', 'PUBLIC_BUTTONDOWN_USERNAME', 'PUBLIC_CONTACT_ACTION'])
   if (!process.env[v]) problems.push(`environment: ${v} is not set`);
